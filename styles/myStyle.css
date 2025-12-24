@@ -1,0 +1,574 @@
+﻿:root {
+    --bs-font-sans-serif: "Rubik", sans-serif;
+}
+
+
+body {
+    font-family: 'Rubik', sans-serif !important;
+    direction: rtl;
+}
+
+/* תמונות תמיד מסתגלות לרוחב */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* שלא יהיה "בריחה" לרוחב במובייל */
+#container {
+    overflow-x: hidden;
+}
+
+
+/* הסקשן כולו במרכז */
+.contact-section {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+/* המסגרת כמו בתמונה */
+.contact-box {
+    width: 620px; /* רוחב המסגרת (אפשר לשנות) */
+    background: #fff;
+    border: 1.5px solid #74C7CF; /* תכלת */
+    border-radius: 10px; /* פינות מעוגלות */
+    padding: 26px 30px 34px;
+}
+
+/* כותרת במרכז */
+.contact-title {
+    text-align: center;
+    margin: 0 0 18px;
+    font-weight: 700;
+    color: #0E6D78;
+}
+
+/* גורם גם ל-email/tel להיראות RTL מבחינת placeholder */
+.rtl-input {
+    text-align: right; /* מיישר את הטקסט ואת ה-placeholder לימין */
+    direction: rtl; /* גורם לשדה להתנהג כ-RTL מבחינת הצגה */
+}
+
+/* אם תרצי לחזק שה-placeholder תמיד יימין */
+.rtl-input::placeholder {
+    text-align: right;
+    direction: rtl;
+}
+
+/* כפתור כמו בתמונה */
+.contact-btn {
+    padding: 8px 18px;
+    border-radius: 6px;
+    background: #BDBDBD;
+    border: none;
+    color: #fff;
+}
+
+/* כפתור צור קשר – בסיס */
+.contact-btn {
+    color: #ffffff; /* לבן תמיד */
+    border: none;
+    border-radius: 6px;
+    padding: 8px 18px;
+}
+
+/* מצב DISABLED */
+.contact-btn:disabled,
+.contact-btn[aria-disabled="true"] {
+    background: #ADADAD;
+    color: #ffffff;
+    cursor: not-allowed;
+    opacity: 1; /* כדי שיישאר בדיוק בצבע שנתת ולא "ידהה" */
+}
+
+/* מצב ENABLED */
+.contact-btn:not(:disabled) {
+    background: #69C2C2;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* HOVER רק כשהכפתור פעיל */
+.contact-btn:not(:disabled):hover {
+    background: #006767;
+    color: #ffffff;
+}
+
+.contact-success {
+    margin-top: 16px;
+    text-align: center;
+    color: #006767;
+    font-weight: 700;
+}
+
+
+/*עיצוב לתפריט עליון*/
+.top-nav {
+    display: flex;
+    position: relative;
+    justify-content: space-between; /* לוגו בצד אחד, תפריט בצד שני */
+    align-items: center; /* יישור לגובה */
+    background-color: #69C2C2;
+    padding: 10px 30px;
+    font-weight: bold;
+    font-size: 17px;
+    top: 0; /* חובה כדי שיידבק */
+    z-index: 1000; /* שיהיה מעל תוכן */
+    margin-bottom: 10px;
+
+}
+
+.logo {
+    direction: ltr;
+}
+
+
+.logo img {
+    width: 30%;
+    height: auto;
+
+}
+
+.flex-container {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 50px; /* רווח בין פריטים */
+
+}
+
+.flex-container a {
+    text-decoration: none;
+    color: white;
+
+}
+
+.flex-container a:hover {
+    color: #006767;
+}
+
+.hero {
+    position: relative;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+
+/* התמונה */
+.hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* בדיוק כמו background-size: cover */
+    object-position: center;
+    z-index: 0;
+}
+
+/* התוכן */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    color: #006767;
+    font-weight: bolder;
+    padding-bottom: 25px;
+}
+
+.hero-btn {
+    background-color: #D68587;
+    font-weight: 500;
+    font-size: 28px;
+    color: white;
+    width: 148px;
+    height: 47px;
+    padding: 10px 22px; /* גובה | רוחב */
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+header {
+    margin-bottom: 40px;
+}
+
+.my-search {
+    width: 520px; /* תשני לפי מה שאת רוצה */
+    max-width: 100%;
+    padding-right: 40px;
+}
+
+/* input */
+.my-search-input {
+    height: 45px;
+    border: 2px solid #69C2C2;
+    border-radius: 8px;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+/* button */
+.my-search-btn {
+    height: 45px;
+    padding: 0 22px;
+    background-color: #69C2C2;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 500;
+    font-size: 24px;
+
+}
+
+
+.my-search-btn:disabled {
+    background-color: #C5C5C5;
+    color: white;
+}
+
+.my-search-btn:hover {
+    background-color: #006767;
+    color: white;
+}
+
+#cardsContainer {
+    display: flex;
+    flex-wrap: wrap; /* מאפשר ירידת שורה */
+    gap: 30px; /* רווח בין הכרטיסיות */
+    justify-content: flex-start;
+}
+
+/* Card (262x262) */
+.learning-card {
+    width: 300px;
+    height: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    font-family: "Rubik", "Assistant", Arial, sans-serif;
+    margin: 40px;
+}
+
+/* Top pink header */
+.card-header {
+    height: 56px;
+    background: #D78A8C; /* ורוד כמו בדוגמה */
+    border-radius: 18px 18px 0 0; /* עיגול רק למעלה */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+
+.card-title {
+    margin: 0;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    width: 100%;
+}
+
+/* Bottom white area */
+.card-body {
+    flex: 1;
+    padding: 12px 14px 12px 14px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-media {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    object-fit: cover; /* שומר על פרופורציות */
+    display: block;
+}
+
+/* Description line (right aligned, with the < ... > feel) */
+.card-desc {
+    margin: 0;
+    font-size: 14px;
+    color: #111;
+    text-align: right;
+    white-space: normal;
+
+}
+
+.card-tag {
+
+    align-self: flex-end;
+    background: #D78A8C; /* ורוד בהיר */
+    color: white; /* ורוד טקסט */
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+
+}
+
+/*footer*/
+
+.site-footer {
+    background-color: #69C2C2;
+    height: 110px; /* הגבלת גובה כמו פס תחתון */
+    padding: 18px 30px;
+    overflow: hidden; /* שלא “יברח” מעבר לגובה */
+}
+
+/* הפוטר עצמו בשורה אחת: לוגו בשמאל, קישורים בימין */
+.footer-inner {
+    display: flex;
+    flex-direction: row-reverse; /* הופך: קישורים בימין, לוגו בשמאל */
+    justify-content: space-between;
+    align-items: center; /* <-- זה השינוי */
+}
+
+/* לוגו בצד שמאל */
+.footer-logo {
+    direction: ltr;
+    display: flex;
+    align-items: center; /* מרכז אנכית */
+    height: 100%; /* לוקח את כל גובה הפוטר */
+}
+
+.footer-logo img {
+    height: 65px; /* אפשר לשחק עם זה */
+    width: auto;
+    display: block;
+
+}
+
+/* רשימת הקישורים בצד ימין – אנכית */
+.footer-links {
+    column-count: 2; /* שני טורים כמו בתמונה */
+    column-gap: 40px; /* רווח בין הטורים */
+    text-align: right;
+}
+
+/* עיצוב טקסט פריט */
+.footer-item {
+    display: block; /* חשוב! כדי שיעבור טור */
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.2;
+    padding-bottom: 10px;
+}
+
+/* כדי ש-span ייראה כמו טקסט ולא “לחיץ” */
+.footer-links span.footer-item {
+    cursor: default;
+}
+
+/* רק "צרו קשר" לחיץ */
+.footer-links a.footer-item {
+    cursor: pointer;
+}
+
+/* Hover רק ל"צרו קשר" */
+.footer-contact:hover {
+    color: #006767; /* אותו ירוק כהה שיש באתר */
+    text-decoration: underline;
+}
+
+
+.hide-mobile {
+    display: none;
+}
+
+/* סטיקי במובייל – נשאר למעלה תמיד */
+.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 3000;
+}
+
+
+/* Extra small devices (phones, 600px and down) */
+@media only screen and (max-width: 600px) {
+
+    .top-nav .nav-links-wrapper{
+        display: none;
+    }
+    #topNav.menu-open .nav-hamburger{
+        display: none;
+    }
+
+    .nav-hamburger {
+        position: absolute;
+        right: 12px;
+        top: 16px;
+    z-index: 3600;
+    }
+    
+    .mobile-nav{
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: #69C2C2;
+        padding: 18px 22px;
+        width: 150px;    
+        border-radius: 0 0 10px 10px;
+        list-style: none;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        z-index: 3500;
+        
+    }
+
+    #main-nav.hide-mobile{
+        display: none;
+    }
+    
+    .mobile-nav a{
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 20px;
+        text-decoration: underline;
+    }
+
+    /* X */
+    .btn-mobile{
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        font-size: 34px;
+        line-height: 1;
+        font-weight: 700;
+        z-index: 3600;
+    }
+
+    .top-nav{
+        position: sticky;
+        top: 0;
+        z-index: 3000;
+        margin-bottom: 10px;
+    }
+
+    /* HERO */
+    .hero {
+        height: 220px; /* פחות גבוה במובייל */
+    }
+
+    .hero-content h1 {
+        font-size: 22px;
+        padding: 0 14px 16px;
+        line-height: 1.3;
+    }
+
+    .hero-btn {
+        font-size: 16px;
+        width: auto;
+        height: auto;
+        padding: 8px 16px;
+        border-radius: 8px;
+        display: inline-block;
+    }
+
+    /* SEARCH */
+    .my-search {
+        width: 100%;
+        padding-right: 16px;
+        padding-left: 16px;
+        justify-content: center;
+    }
+
+    .my-search-input,
+    .my-search-btn {
+        font-size: 16px;
+        height: 42px;
+    }
+
+    /* CARDS */
+    #cardsContainer {
+        justify-content: center; /* במקום flex-start */
+        gap: 22px;
+        padding: 0 12px 18px;
+    }
+
+    .learning-card {
+        transform: scale(0.88); /* <-- ההקטנה הפרופורציונלית */
+        transform-origin: top center;
+        margin: 0;
+
+    }
+
+    .card-title {
+        font-size: 18px;
+    }
+
+    .card-tag {
+        font-size: 14px;
+        padding: 7px 12px;
+    }
+
+    /* CONTACT */
+    .contact-section {
+        padding: 24px 0;
+    }
+
+    .contact-box {
+        width: 92vw; /* במקום 620px קשיח */
+        padding: 20px 16px 24px;
+    }
+
+    /* במקום col-8 (שזה ~66%), במובייל נרצה כמעט מלא */
+    .contact-box .col-8 {
+        width: 100%;
+    }
+
+    /* FOOTER */
+    .site-footer {
+        height: auto; /* במקום 110px קשיח */
+        padding: 12px 16px;
+    }
+
+    .footer-inner {
+        flex-direction: row-reverse; /* כמו בדסקטופ */
+        align-items: center;
+        justify-content: space-between;
+        text-align: right;
+    }
+
+    /* לוגו */
+    .footer-logo img {
+        height: 42px; /* מוקטן פרופורציונלית */
+    }
+
+    .footer-links {
+        column-count: 2;
+        column-gap: 24px;
+        text-align: center;
+    }
+
+    .footer-item {
+        font-size: 13px; /* הקטנת טקסט */
+        line-height: 1.2;
+        padding-bottom: 6px;
+    }
+
+
+}

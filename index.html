@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="">
+
+<head>
+    <meta charset="utf-8"/>
+    <title>תכנות 3 - שיעור 3</title>
+    <meta name="description" content=""/>
+    <meta name="keywords" content=""/>
+    <meta name="author" content=""/>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <!--    <link href="styles/reset.css" rel="stylesheet"/>-->
+    <link href="styles/bootstrap.rtl.min.css" rel="stylesheet"/>
+    <link href="styles/myStyle.css" rel="stylesheet"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--    הגדרת זווית ההסתכלות של המשתמש כך שהדף יותאם אוטומטית לגודל המסך והזום יהיה על 100%-->
+
+    <!-- SCORM wrapper -->
+    <script src="jScripts/SCORM_API_wrapper.js"></script>
+
+    <!-- JS -->
+    <script src="jScripts/bootstrap.bundle.min.js"></script>
+    <script src="jScripts/main.js"></script>
+
+
+
+</head>
+
+<body lang="he" dir="rtl">
+<div id="container">
+
+    <nav id="topNav" class="top-nav navbar navbar-light">
+
+        <!-- המבורגר - מובייל בלבד -->
+        <button class="btn btn-link p-0 d-md-none nav-hamburger"
+                type="button"
+                onclick="toggleNav()"
+                aria-label="פתח תפריט"
+                aria-expanded="false">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- תפריט דסקטופ -->
+        <div class="nav-links-wrapper d-none d-md-block">
+            <ul class="flex-container">
+                <li><a href="#">בית</a></li>
+                <li><a href="#">תרגולים</a></li>
+                <li><a href="#">מטלות</a></li>
+                <li><a href="#">פורום</a></li>
+                <li><a href="#contact">צרו קשר</a></li>
+            </ul>
+        </div>
+
+        <!-- לוגו -->
+        <div class="logo">
+            <img src="images/logoPicture.jpg" alt="לוגו">
+        </div>
+
+        <!-- תפריט מובייל נפתח - מחובר לפס העליון -->
+        <ul id="main-nav" class="mobile-nav hide-mobile" aria-hidden="true">
+            <button id="close-nav-button" class="btn-mobile hide-mobile"
+                    type="button"
+                    onclick="toggleNav()"
+                    aria-label="סגירת תפריט">✕</button>
+
+            <li><a href="#home" onclick="toggleNav()">בית</a></li>
+            <li><a href="#" onclick="toggleNav()">תרגולים</a></li>
+            <li><a href="#" onclick="toggleNav()">מטלות</a></li>
+            <li><a href="#" onclick="toggleNav()">פורום</a></li>
+            <li><a href="#contact" onclick="toggleNav()">צרו קשר</a></li>
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <form id="searchForm" class="d-flex align-items-center gap-2 my-search" role="search">
+            <input id="searchInput" class="form-control my-search-input" type="search"
+                   placeholder="חיפוש יחידת לימוד" aria-label="Search">
+            <button id="searchBtn" class="btn my-search-btn" type="submit" disabled aria-disabled="true">חיפוש</button>
+        </form>
+        <br>
+
+        <div id="cardsContainer">
+
+         
+        </div>
+
+        <section id="contact" class="contact-section">
+            <div class="contact-box">
+                <h2 class="contact-title">צרו קשר</h2>
+
+                <form id="contactForm" class="needs-validation" novalidate>
+                    <div class="row mb-3">
+                        <div class="col-8 mx-auto">
+                            <input type="text" class="form-control rtl-input" id="fullName" placeholder="שם מלא" required>
+                            <div class="invalid-feedback">נא למלא שם מלא.</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-8 mx-auto">
+                            <input type="email" class="form-control rtl-input" id="email" placeholder="כתובת מייל" required>
+                            <div class="invalid-feedback">נא להזין כתובת מייל תקינה.</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-8 mx-auto">
+                            <input type="tel" class="form-control rtl-input" id="phone" placeholder="טלפון"
+                                   required pattern="[0-9\-+ ]{9,15}">
+                            <div class="invalid-feedback">נא להזין מספר טלפון תקין.</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-8 mx-auto text-center">
+                            <button id="contactSubmitBtn" type="submit" class="btn contact-btn" disabled aria-disabled="true">שלח</button>
+                        </div>
+                    </div>
+                </form>
+                <!-- Spinner – מוסתר כברירת מחדל -->
+                <div id="contactSpinner" class="text-center d-none">
+                    <div class="spinner-border text-info" role="status">
+                        <span class="visually-hidden">טוען...</span>
+                    </div>
+                </div>
+                <p id="contactSuccessMsg" class="contact-success d-none">הטופס נשלח בהצלחה</p>
+            </div>
+        </section>
+
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+
+            <!-- לוגו (שמאל) -->
+            <div class="footer-logo">
+                <img src="images/logoPicture.jpg" alt="לוגו אתחלתא">
+            </div>
+
+            <!-- קישורים (ימין) -->
+            <div class="footer-links">
+                <span class="footer-item">בית</span>
+                <span class="footer-item">תרגולים</span>
+                <span class="footer-item">מטלות</span>
+                <span class="footer-item">פורום</span>
+
+                <!-- רק זה לחיץ ומכוון לסקשן -->
+                <a class="footer-item footer-contact" href="#contact">צרו קשר</a>
+                <span class="footer-item">לאתר התוכנית</span>
+            </div>
+
+        </div>
+    </footer>
+
+</div>
+</body>
+
+</html>
